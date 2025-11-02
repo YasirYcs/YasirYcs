@@ -15,13 +15,13 @@ class ProjectsPage extends StatelessWidget {
     },
     {
       'title': 'KlARIS',
-      'subtitle': 'Mobile app - Flutter \n ',
-      'link': '',
-      'imagePath': 'assets/images/project2.jpg',
+      'subtitle': 'Mobile app - Flutter \n An Ai powered doctor assistant app that listento patients symptoms and provide possible diseases and suggestions and prescribtiions.',
+      'link': 'https://github.com/YasirYcs/klaris',
+      'imagePath': 'assets/images/klaris.png',
     },
     {
-      'title': 'HSC',
-      'subtitle': 'Fullstack - Flutter + Firebase',
+      'title': 'Restart',
+      'subtitle': 'Fullstack - Flutter + Supabase +Python' ,
       'link': '',
       'imagePath': 'assets/images/project3.jpg',
     },
