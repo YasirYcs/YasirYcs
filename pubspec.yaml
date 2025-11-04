@@ -4,22 +4,24 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.18.0 <4.0.0"
+  # Updated to latest recommended Dart 3.x SDK range
+  sdk: ">=3.0.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  google_fonts: ^4.0.3
-  flutter_animate: ^4.1.0
-  url_launcher: ^6.1.10
+  # Updated versions for stability and compatibility
+  google_fonts: ^6.1.0
+  flutter_animate: ^4.2.0
+  url_launcher: ^6.2.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  # Added the standard linter package for best practice
+  flutter_lints: ^3.0.0
 
 flutter:
   uses-material-design: true
   assets:
     - assets/images/
-
-
