@@ -13,6 +13,10 @@ I work with Flutter for frontend, Node.js, Firebase & Supabase for backend, and 
 I enjoy building responsive UI, smooth animations, and reliable systems.
 ''';
 
+  // Define purple constants for consistency
+  static const Color primaryPurple = Color(0xFF673AB7);
+  static const Color darkBackgroundText = Color(0xFFE1BEE7);
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,7 +35,8 @@ I enjoy building responsive UI, smooth animations, and reliable systems.
                       margin: const EdgeInsets.all(24),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
-                        side: const BorderSide(color: Color(0xFF00FF00), width: 1.5),
+                        // 1. CHANGED BORDER COLOR to primaryPurple
+                        side: const BorderSide(color: primaryPurple, width: 1.5),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(22),
@@ -70,7 +75,11 @@ I enjoy building responsive UI, smooth animations, and reliable systems.
                                     style: Theme.of(context)
                                         .textTheme
                                         .bodyLarge
-                                        ?.copyWith(height: 1.6, color: Colors.white),
+                                        ?.copyWith(
+                                        height: 1.6,
+                                        // 2. CHANGED TEXT COLOR to light purple
+                                        color: darkBackgroundText
+                                    ),
                                     scrambleDuration: const Duration(seconds: 2),
                                   ),
                                 ),

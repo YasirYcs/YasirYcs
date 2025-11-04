@@ -14,6 +14,11 @@ class HomePage extends StatelessWidget {
   static const about =
       'I’m a curious developer and tester focused on polished, user-friendly applications.';
 
+  // Defined three distinct shades of purple for visual hierarchy
+  static const Color primaryPurple = Color(0xFF673AB7); // Deep Purple - for main accents (e.g., heading, chips)
+  static const Color lightPurple = Color(0xFFB39DDB); // Lighter Purple - for body text/less important info
+  static const Color darkBackgroundText = Color(0xFFE1BEE7); // Very Light/Off-White Purple - for text on dark background
+
   @override
   Widget build(BuildContext context) {
     const double maxWidth = 1200;
@@ -24,6 +29,7 @@ class HomePage extends StatelessWidget {
           const AnimatedMatrixBackground(),
           Column(
             children: [
+              // NOTE: TopNav should use primaryPurple or a similar shade internally for consistency
               const TopNav(),
               Expanded(
                 child: Center(
@@ -45,7 +51,8 @@ class HomePage extends StatelessWidget {
                               aboutWidget: _ScrambleText(
                                 text: about,
                                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                                  color: Colors.white70,
+                                  // Using a lighter purple for easy reading on the assumed dark background
+                                  color: darkBackgroundText,
                                   height: 1.5,
                                 ),
                               ),
@@ -59,9 +66,11 @@ class HomePage extends StatelessWidget {
                                     .textTheme
                                     .titleMedium
                                     ?.copyWith(
-                                    color: const Color(0xFF00FF00),
+                                  // Using the vibrant primary purple for the main heading
+                                    color: primaryPurple,
                                     letterSpacing: 1.0)),
                             const SizedBox(height: 15),
+                            // NOTE: SkillChips should use primaryPurple internally for consistency
                             const SkillChips(),
                           ],
                         );

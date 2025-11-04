@@ -17,14 +17,13 @@ class _SkillChipsState extends State<SkillChips> with TickerProviderStateMixin {
   late final List<AnimationController> _controllers = [];
   late final List<Animation<double>> _animations = [];
 
-  // Stylish futuristic cyan/teal tone that works on both dark & light surfaces
-  final Color accentColor = const Color(0xFF00E0A6);
+  final Color accentColor = const Color(0xFF673AB7);
 
   @override
   void initState() {
     super.initState();
 
-    // Initialize animation controllers for each chip
+    // The total number of skills is correctly 7 (3+3+1) and matches the length of _controllers and _animations.
     SkillChips.skillsByCategory.forEach((_, skills) {
       for (var _ in skills) {
         final controller = AnimationController(
@@ -57,16 +56,38 @@ class _SkillChipsState extends State<SkillChips> with TickerProviderStateMixin {
     super.dispose();
   }
 
+  // Helper method to safely build chips with animation
+  Widget _buildAnimatedChip(String skill, int index) {
+    // Safely check index range before access
+    if (index >= _animations.length) {
+      // Fallback if an index error still occurs (shouldn't happen with the fix)
+      return _buildChip(skill);
+    }
+
+    return FadeTransition(
+      opacity: _animations[index],
+      child: ScaleTransition(
+        scale: _animations[index]
+            .drive(Tween(begin: 0.85, end: 1.0)),
+        child: _buildChip(skill),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    int chipIndex = 0;
+    // *** CRITICAL FIX: The index tracking is handled outside the map() call ***
+    int globalChipIndex = 0;
 
     final categories = SkillChips.skillsByCategory.entries.toList();
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        // Responsive: stack vertically on small screens, row-wise on large ones
         final isWide = constraints.maxWidth > 700;
+
+        // Reset the index tracking here, as build may be called multiple times.
+        // We ensure globalChipIndex is exactly 0 before we start mapping categories.
+        int currentGlobalIndex = 0;
 
         return isWide
             ? Row(
@@ -76,16 +97,10 @@ class _SkillChipsState extends State<SkillChips> with TickerProviderStateMixin {
             final category = entry.key;
             final skills = entry.value;
 
+            // Map skills to chips using a safe index tracking method
             final chips = skills.map((skill) {
-              final index = chipIndex++;
-              return FadeTransition(
-                opacity: _animations[index],
-                child: ScaleTransition(
-                  scale: _animations[index]
-                      .drive(Tween(begin: 0.85, end: 1.0)),
-                  child: _buildChip(skill),
-                ),
-              );
+              final index = currentGlobalIndex++; // Get current index and increment
+              return _buildAnimatedChip(skill, index);
             }).toList();
 
             return Expanded(
@@ -126,16 +141,10 @@ class _SkillChipsState extends State<SkillChips> with TickerProviderStateMixin {
             final category = entry.key;
             final skills = entry.value;
 
+            // Map skills to chips using a safe index tracking method
             final chips = skills.map((skill) {
-              final index = chipIndex++;
-              return FadeTransition(
-                opacity: _animations[index],
-                child: ScaleTransition(
-                  scale: _animations[index]
-                      .drive(Tween(begin: 0.85, end: 1.0)),
-                  child: _buildChip(skill),
-                ),
-              );
+              final index = currentGlobalIndex++; // Get current index and increment
+              return _buildAnimatedChip(skill, index);
             }).toList();
 
             return Padding(
